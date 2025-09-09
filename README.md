@@ -1,69 +1,134 @@
-# React + TypeScript + Vite
+# VR Signals Demo - 现代化控制面板
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+这是一个展示 VR Signals 功能的现代化演示应用，具有科技感的设计和流畅的用户体验。
 
-Currently, two official plugins are available:
+## ✨ 特性
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 🎨 现代化设计
+- **深色主题**: 采用深色背景配合蓝色科技感配色
+- **毛玻璃效果**: 使用 backdrop-filter 实现现代化的毛玻璃效果
+- **渐变设计**: 按钮和面板使用渐变色彩，增强视觉层次
+- **动画效果**: 流畅的过渡动画和悬停效果
+- **响应式布局**: 适配不同屏幕尺寸
 
-## Expanding the ESLint configuration
+### 🚀 核心功能
+- **VR 连接管理**: 实时显示连接状态，支持重连功能
+- **标签管理**: 获取和显示 VR 标签列表，支持标签导航
+- **监控控制**: 获取监控列表，支持开启/关闭监控
+- **事件监听**: 实时显示 VR 事件流，支持事件类型过滤
+- **调试信息**: 提供详细的连接状态和系统信息
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 🎯 交互体验
+- **可拖拽面板**: 支持鼠标和触摸拖拽，智能边界检测
+- **可折叠面板**: 支持面板内容的折叠/展开
+- **全屏模式**: 一键切换全屏显示
+- **加载状态**: 优雅的加载动画和状态提示
+- **错误处理**: 友好的错误提示和恢复机制
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🛠️ 技术栈
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **React 18**: 使用最新的 React 特性和 Hooks
+- **TypeScript**: 完整的类型定义和类型安全
+- **Tailwind CSS**: 现代化的 CSS 框架
+- **VR Signals**: 与 VR 应用通信的核心库
+- **自定义组件**: 完全自定义的现代化 UI 组件库
+- **轻量化设计**: 无第三方 UI 库依赖，包体积仅 209KB
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📁 项目结构
+
+```
+src/
+├── components/
+│   ├── ControlPanel.tsx      # 主控制面板组件
+│   ├── ModernPanel.tsx       # 现代化面板容器
+│   ├── ModernButton.tsx      # 现代化按钮组件
+│   ├── ModernCard.tsx        # 现代化卡片组件
+│   ├── StatusIndicator.tsx   # 状态指示器组件
+│   ├── ShowPanelButton.tsx   # 显示面板按钮
+│   ├── TagList.tsx          # 标签列表组件
+│   ├── VRLogo.tsx           # VR 主题动画 Logo
+│   └── MessageSystem.tsx    # 自定义消息通知系统
+├── types/
+│   └── vr-signals.d.ts      # VR Signals 类型定义
+├── App.tsx                  # 主应用组件
+├── main.tsx                 # 应用入口
+└── index.css               # 全局样式
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🎨 设计系统
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 颜色方案
+- **主色调**: `#3b82f6` (蓝色)
+- **成功色**: `#10b981` (绿色)
+- **警告色**: `#f59e0b` (橙色)
+- **错误色**: `#ef4444` (红色)
+- **背景色**: `rgba(15, 23, 42, 0.8)` (深蓝灰)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### 组件设计
+- **圆角**: 8px - 16px 的现代化圆角
+- **阴影**: 多层次阴影效果
+- **动画**: 0.3s 的缓动过渡
+- **间距**: 8px 基础间距系统
+
+## 🚀 快速开始
+
+1. **安装依赖**
+   ```bash
+   npm install
+   ```
+
+2. **启动开发服务器**
+   ```bash
+   npm run dev
+   ```
+
+3. **访问应用**
+   打开浏览器访问 `http://localhost:5173`
+
+## 📱 使用说明
+
+### 基本操作
+1. **显示/隐藏面板**: 点击右上角的机器人图标
+2. **拖拽面板**: 拖拽面板头部区域移动位置
+3. **全屏模式**: 点击面板头部的全屏按钮
+4. **折叠面板**: 点击面板标题右侧的箭头
+
+### 功能模块
+1. **快速操作**: 获取 VR 标签和监控列表
+2. **事件监听**: 查看实时 VR 事件流
+3. **标签面板**: 管理 VR 标签，支持导航
+4. **监控面板**: 控制 VR 监控设备
+5. **调试信息**: 查看连接状态和系统信息
+
+## 🔧 开发指南
+
+### 添加新组件
+1. 在 `components/` 目录下创建新组件
+2. 使用 TypeScript 定义接口
+3. 遵循现有的设计模式
+4. 添加适当的动画效果
+
+### 样式定制
+- 使用 CSS 变量定义主题色
+- 遵循 Tailwind CSS 的命名规范
+- 添加响应式断点
+- 考虑无障碍访问
+
+### 性能优化
+- 使用 React.memo 优化重渲染
+- 合理使用 useCallback 和 useMemo
+- 优化动画性能
+- 减少不必要的 DOM 操作
+
+## 🎯 未来计划
+
+- [ ] 添加更多 VR 事件类型支持
+- [ ] 实现面板布局自定义
+- [ ] 添加主题切换功能
+- [ ] 支持多语言国际化
+- [ ] 添加更多交互动画
+- [ ] 实现面板配置持久化
+
+## �� 许可证
+
+MIT License
